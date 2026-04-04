@@ -33,7 +33,7 @@ public class XmlDataReader implements DataReader {
 
                     // если следующий элемент — индекс, не выбираем сразу
                     if (i + 1 < path.size() && PathParser.getIndex(path.get(i + 1)) != -1) {
-                        current = children.get(0); // временно
+                        current = children.get(0);
                     } else {
                         current = children.get(0);
                     }
@@ -55,7 +55,7 @@ public class XmlDataReader implements DataReader {
         }
     }
 
-    // Получить ТОЛЬКО прямых детей с нужным тегом
+    // Получить только детей с нужным тегом
     private List<Node> getChildrenByTag(Node node, String tag) {
         List<Node> result = new ArrayList<>();
 
