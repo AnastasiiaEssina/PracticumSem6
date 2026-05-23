@@ -1,6 +1,7 @@
 package com.example.lab2.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import com.example.lab2.cache.RequestCacheService;
+import com.example.lab2.dto.ExtractRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
@@ -9,19 +10,32 @@ import java.util.Map;
 public class DataProcessingService {
 
     private final Map<String, DataExtractorService> services;
+    private final RequestCacheService cacheService;
 
-    public DataProcessingService(Map<String, DataExtractorService> services) {
+    public DataProcessingService(
+            Map<String, DataExtractorService> services,
+            RequestCacheService cacheService
+    ) {
         this.services = services;
+        this.cacheService = cacheService;
     }
 
-    public String process(String type, String data, String path) {
+    public String process(ExtractRequest request) {
 
-        DataExtractorService service = services.get(type);
-
-        if (service == null) {
-            throw new RuntimeException("Unsupported type");
+        if (cacheService.contains(request)) {
+            return cacheService.get(request);
         }
 
-        return service.extract(data, path);
+        DataExtractorService service = services.get(request.type);
+
+        if (service == null) {
+            throw new RuntimeException("Unsupported type: " + request.type);
+        }
+
+        String value = service.extract(request.data, request.path);
+
+        cacheService.put(request, value);
+
+        return value;
     }
 }

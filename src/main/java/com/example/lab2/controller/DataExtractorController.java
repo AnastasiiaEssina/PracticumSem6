@@ -20,11 +20,7 @@ public class DataExtractorController {
     public Map<String, String> extract(@RequestBody ExtractRequest request) {
 
         try {
-            String value = service.process(
-                    request.type,
-                    request.data,
-                    request.path
-            );
+            String value = service.process(request);
 
             return Map.of("value", value);
 

@@ -8,6 +8,8 @@ public class Selector {
             return new JsonDataReaderFactory();
         } else if (filePath.endsWith(".xml")) {
             return new XmlDataReaderFactory();
+        } else if (filePath.endsWith(".yaml") || filePath.endsWith(".yml")) {
+            return new YamlDataReaderFactory();
         }
 
         throw new IllegalArgumentException("Unsupported format");
