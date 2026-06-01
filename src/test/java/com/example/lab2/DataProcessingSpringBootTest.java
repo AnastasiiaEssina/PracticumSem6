@@ -38,8 +38,9 @@ class DataProcessingSpringBootTest {
     @BeforeEach
     void setUp() {
         cacheService.clear();
-    }
+    } // очистка кеша
 
+    // Тест выбора реализации
     @Test
     void selectsExtractorImplementationByRequestType() {
         assertThat(extractorServices.get("json")).isInstanceOf(JsonExtractorService.class);
@@ -47,6 +48,7 @@ class DataProcessingSpringBootTest {
         assertThat(extractorServices.get("yaml")).isInstanceOf(YamlExtractorService.class);
     }
 
+    // проверяет, что DataProcessingService умеет обработать все три формата
     @Test
     void serviceProcessesJsonXmlAndYamlRequests() {
         assertThat(dataProcessingService.process(request(
@@ -68,6 +70,7 @@ class DataProcessingSpringBootTest {
         ))).isEqualTo("SQL");
     }
 
+    // подтверждает, что контроллер возвращает корректный ответ
     @Test
     void controllerReturnsExtractedValue() {
         Map<String, String> response = dataExtractorController.extract(request(

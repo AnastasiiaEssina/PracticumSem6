@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+//проверяет, что по расширению файла выбирается правильная фабрика, а фабрика создаёт правильный DataReader
 class SelectorTest {
 
     @Test

@@ -1,67 +1,20 @@
 package com.example.lab2.cache;
 
 import com.example.lab2.dto.ExtractRequest;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Service;
 
-import java.util.Map;
-import java.util.Objects;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
+public interface RequestCacheService {
 
-@Service
-public class RequestCacheService {
+    boolean contains(ExtractRequest request);
 
-    private static final Logger log = LoggerFactory.getLogger(RequestCacheService.class);
+    String get(ExtractRequest request);
 
-    private final Map<String, String> cache = new ConcurrentHashMap<>();
-    private final AtomicInteger hitCount = new AtomicInteger();
+    void put(ExtractRequest request, String value);
 
-    public boolean contains(ExtractRequest request) {
-        String key = buildKey(request);
-        boolean contains = cache.containsKey(key);
+    int size();
 
-        if (contains) {
-            log.info("Cache contains result for key {}", key);
-        } else {
-            log.info("Cache does not contain result for key {}", key);
-        }
+    int getHitCount();
 
-        return contains;
-    }
+    void clear();
 
-    public String get(ExtractRequest request) {
-        String key = buildKey(request);
-        hitCount.incrementAndGet();
-        log.info("Cache hit for key {}", key);
-        return cache.get(key);
-    }
-
-    public void put(ExtractRequest request, String value) {
-        String key = buildKey(request);
-        cache.put(key, value);
-        log.info("Saved result to cache for key {}", key);
-    }
-
-    public int size() {
-        return cache.size();
-    }
-
-    public int getHitCount() {
-        return hitCount.get();
-    }
-
-    public void clear() {
-        cache.clear();
-        hitCount.set(0);
-    }
-
-    private String buildKey(ExtractRequest request) {
-        return Objects.toString(request.type, "")
-                + "|"
-                + Objects.toString(request.data, "")
-                + "|"
-                + Objects.toString(request.path, "");
-    }
+    int deleteOlderThanSeconds(long seconds);
 }

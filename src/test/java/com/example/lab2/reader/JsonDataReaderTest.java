@@ -8,6 +8,7 @@ import java.nio.file.Path;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+// проверяет, что JSON-файл правильно читается и по пути можно достать нужное значение
 class JsonDataReaderTest {
 
     @TempDir
